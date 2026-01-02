@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prity’ Beauty Parlour | Luxury Bridal Studio Katihar</title>
+    
+    <!-- Fonts: Playfair Display (Luxury) & Lato (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Styles & Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'luxury-black': '#121212',
+                        'luxury-gold': '#D4AF37',
+                        'luxury-champagne': '#F3E5AB',
+                        'luxury-nude': '#F9F6F2',
+                        'luxury-grey': '#2C2C2C'
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['"Lato"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        'widest-plus': '0.2em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+
+        /* Base Styles */
+        body {
+            background-color: #F9F6F2;
+            color: #121212;
+            overflow-x: hidden;
+        }
+
+        /* Text Gradients & Effects */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #D4AF37, #F3E5AB, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .gold-border {
+            border: 1px solid #D4AF37;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Image Overlay */
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1596541671992-125076a0c5c3?q=80&w=2071&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Navigation Transition */
+        .nav-scrolled {
+            background-color: rgba(18, 18, 18, 0.95);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 text-white border-b border-white/10">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="font-serif text-2xl md:text-3xl font-bold tracking-widest text-luxury-champagne">
+                PRITY’ <span class="text-sm font-sans tracking-widest font-light block text-white/80">BEAUTY PARLOUR</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-12">
+                <a href="#about" class="text-sm uppercase tracking-widest hover:text-luxury-gold transition duration-300">The Studio</a>
+                <a href="#services" class="text-sm uppercase tracking-widest hover:text-luxury-gold transition duration-300">Services</a>
+                <a href="#portfolio" class="text-sm uppercase tracking-widest hover:text-luxury-gold transition duration-300">Portfolio</a>
+                <a href="#contact" class="text-sm uppercase tracking-widest hover:text-luxury-gold transition duration-300">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-luxury-gold">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-luxury-black transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center space-y-8 z-40">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-3xl text-luxury-gold"><i class="fas fa-times"></i></button>
+            <a href="#about" class="text-xl font-serif text-white hover:text-luxury-gold">The Studio</a>
+            <a href="#services" class="text-xl font-serif text-white hover:text-luxury-gold">Services</a>
+            <a href="#portfolio" class="text-xl font-serif text-white hover:text-luxury-gold">Portfolio</a>
+            <a href="#contact" class="text-xl font-serif text-white hover:text-luxury-gold">Contact</a>
+        </div>
+    </nav>
+
+    <!-- 1️⃣ HERO SECTION -->
+    <header class="relative h-screen flex items-center justify-center text-center hero-bg">
+        <div class="container mx-auto px-6 relative z-10 fade-in-up">
+            <p class="text-luxury-champagne tracking-[0.3em] uppercase text-sm md:text-base mb-4">Katihar's Premium Bridal Destination</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight">
+                Luxury Bridal Beauty, <br> Designed for You.
+            </h1>
+            <p class="font-sans text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">
+                Timeless elegance. Confident beauty. Experience the art of perfection at Prity’ Beauty Parlour.
+            </p>
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <a href="https://wa.me/6207344063" target="_blank" class="bg-luxury-gold text-luxury-black px-8 py-4 font-bold tracking-widest hover:bg-white transition duration-300">
+                    BOOK ON WHATSAPP
+                </a>
+                <a href="https://www.instagram.com/pritys_makeover_salon/" target="_blank" class="border border-luxury-gold text-luxury-gold px-8 py-4 tracking-widest hover:bg-luxury-gold hover:text-luxury-black transition duration-300">
+                    VIEW INSTAGRAM
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2️⃣ ABOUT THE STUDIO -->
+    <section id="about" class="py-24 bg-luxury-nude">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative fade-in-up">
+                    <div class="absolute -top-4 -left-4 w-full h-full border-2 border-luxury-gold z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=2069&auto=format&fit=crop" alt="Luxury Salon Interior" class="relative z-10 w-full h-[500px] object-cover shadow-2xl filter grayscale hover:grayscale-0 transition duration-500">
+                </div>
+                <div class="fade-in-up">
+                    <h4 class="text-luxury-gold uppercase tracking-widest mb-2 font-bold text-sm">About Prity’ Beauty Parlour</h4>
+                    <h2 class="font-serif text-4xl md:text-5xl text-luxury-black mb-6">Where Artistry Meets <span class="italic text-luxury-gold">Elegance</span></h2>
+                    <p class="text-gray-600 leading-loose mb-6 font-light">
+                        Led by <strong>Prity Dutta</strong>, our studio in Katihar is more than just a parlour—it is a sanctuary of beauty. We believe every bride deserves to feel confident, radiant, and calm on her special day.
+                    </p>
+                    <p class="text-gray-600 leading-loose mb-8 font-light">
+                        With a hygiene-first approach and a commitment to using only premium international products, we craft looks that are not just trendy, but timeless.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="h-px w-12 bg-luxury-gold"></div>
+                        <span class="font-serif text-xl italic text-luxury-black">Prity Dutta, Owner</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3️⃣ SIGNATURE SERVICES -->
+    <section id="services" class="py-24 bg-luxury-black text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="font-serif text-4xl md:text-5xl mb-16 text-gold-gradient fade-in-up">Signature Services</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="group p-8 border border-white/10 hover:border-luxury-gold transition duration-500 fade-in-up bg-luxury-grey/30">
+                    <div class="text-4xl text-luxury-gold mb-6"><i class="fas fa-crown"></i></div>
+                    <h3 class="font-serif text-2xl mb-4">Bridal Makeup</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">HD & Airbrush techniques designed to last all day and look flawless in photos.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="group p-8 border border-white/10 hover:border-luxury-gold transition duration-500 fade-in-up bg-luxury-grey/30">
+                    <div class="text-4xl text-luxury-gold mb-6"><i class="fas fa-star"></i></div>
+                    <h3 class="font-serif text-2xl mb-4">Party Makeup</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Subtle, glam, or dramatic looks for engagements, receptions, and parties.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group p-8 border border-white/10 hover:border-luxury-gold transition duration-500 fade-in-up bg-luxury-grey/30">
+                    <div class="text-4xl text-luxury-gold mb-6"><i class="fas fa-wind"></i></div>
+                    <h3 class="font-serif text-2xl mb-4">Hair Couture</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Intricate bridal updos, open hair styling, and premium hair treatments.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="group p-8 border border-white/10 hover:border-luxury-gold transition duration-500 fade-in-up bg-luxury-grey/30">
+                    <div class="text-4xl text-luxury-gold mb-6"><i class="fas fa-spa"></i></div>
+                    <h3 class="font-serif text-2xl mb-4">Skin & Pre-Bridal</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Luxury facials and skin prep to ensure that radiant natural glow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4️⃣ PORTFOLIO -->
+    <section id="portfolio" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-luxury-gold uppercase tracking-widest text-sm font-bold">The Lookbook</span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-2 text-luxury-black">Real Prity’ Brides</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- High End Placeholders matching description -->
+                <div class="h-[400px] overflow-hidden fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1595959183082-7bcefa929200?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                </div>
+                <div class="h-[400px] overflow-hidden fade-in-up mt-0 md:mt-12">
+                    <img src="https://images.unsplash.com/photo-1629458925391-744315263a43?q=80&w=2072&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                </div>
+                <div class="h-[400px] overflow-hidden fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1583995079416-527e1f579344?q=80&w=2069&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://www.instagram.com/pritys_makeover_salon/" target="_blank" class="inline-block border-b border-luxury-black pb-1 uppercase tracking-widest text-sm hover:text-luxury-gold hover:border-luxury-gold transition">View Full Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ INSTAGRAM EMBEDS SECTION -->
+    <section class="py-20 bg-luxury-nude border-t border-gray-200">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="font-serif text-3xl mb-10 text-luxury-black">Latest from @pritys_makeover_salon</h3>
+            
+            <!-- Grid for Embeds -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 justify-center">
+                
+                <!-- Post 1 -->
+                <div class="bg-white p-2 shadow-lg rounded fade-in-up flex justify-center">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DOpuBwOkgAv/" data-instgrm-version="14" style=" background:#FFF; border:0; width:100%; max-width:540px;"></blockquote>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="bg-white p-2 shadow-lg rounded fade-in-up flex justify-center">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DMrxnxtukOi/?img_index=1" data-instgrm-version="14" style=" background:#FFF; border:0; width:100%; max-width:540px;"></blockquote>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="bg-white p-2 shadow-lg rounded fade-in-up flex justify-center">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DSmots2kpzJ/?img_index=1" data-instgrm-version="14" style=" background:#FFF; border:0; width:100%; max-width:540px;"></blockquote>
+                </div>
+
+                <!-- Post 4 -->
+                <div class="bg-white p-2 shadow-lg rounded fade-in-up flex justify-center">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DPB536dkpyI/" data-instgrm-version="14" style=" background:#FFF; border:0; width:100%; max-width:540px;"></blockquote>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6️⃣ WHY CHOOSE US -->
+    <section class="py-24 bg-luxury-black text-white relative overflow-hidden">
+        <!-- Background decorative element -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-luxury-gold opacity-5 rounded-full filter blur-3xl"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-up">
+                    <h2 class="font-serif text-4xl md:text-5xl mb-8 leading-tight">Why Prity’ Beauty Parlour?</h2>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-luxury-gold mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Owner-Led Attention</h4>
+                                <p class="text-gray-400 font-light text-sm">Prity Dutta personally oversees appointments to ensure perfection.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-luxury-gold mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Premium Products</h4>
+                                <p class="text-gray-400 font-light text-sm">We use only authenticated luxury brands safe for all skin types.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-luxury-gold mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Hygiene First</h4>
+                                <p class="text-gray-400 font-light text-sm">Clean brushes, sanitized stations, and a spotless environment.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="text-center md:text-right fade-in-up">
+                    <div class="inline-block p-8 border border-luxury-gold rounded-full">
+                        <h3 class="font-serif text-6xl text-luxury-gold">100+</h3>
+                        <p class="uppercase tracking-widest text-sm mt-2">Happy Brides</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7️⃣ TESTIMONIALS -->
+    <section class="py-24 bg-luxury-champagne/10">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="font-serif text-4xl mb-16 text-luxury-black fade-in-up">Kind Words</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 shadow-sm fade-in-up">
+                    <div class="text-luxury-gold text-2xl mb-4">★★★★★</div>
+                    <p class="text-gray-600 font-serif italic mb-6">"Prity Di made me look like a dream on my wedding day. The makeup was natural yet glowing, exactly how I wanted. Best in Katihar!"</p>
+                    <p class="font-bold text-sm uppercase tracking-widest">– Sneha R.</p>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-white p-8 shadow-sm fade-in-up mt-0 md:-mt-4">
+                    <div class="text-luxury-gold text-2xl mb-4">★★★★★</div>
+                    <p class="text-gray-600 font-serif italic mb-6">"The studio vibe is so luxurious and calming. I booked the pre-bridal package and the results were amazing. Highly professional."</p>
+                    <p class="font-bold text-sm uppercase tracking-widest">– Pooja M.</p>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-white p-8 shadow-sm fade-in-up">
+                    <div class="text-luxury-gold text-2xl mb-4">★★★★★</div>
+                    <p class="text-gray-600 font-serif italic mb-6">"Highly recommended for bridal makeup. Prity used high-end products and the makeup stayed intact all night."</p>
+                    <p class="font-bold text-sm uppercase tracking-widest">– Anjali K.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8️⃣ CALL TO ACTION -->
+    <section class="py-20 bg-luxury-gold text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="font-serif text-3xl md:text-5xl text-luxury-black mb-6">Your Wedding Look Deserves Perfection</h2>
+            <p class="text-luxury-black/80 mb-8 max-w-xl mx-auto">Dates fill up fast. Secure your appointment with Prity Dutta today.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="https://wa.me/6207344063" class="bg-luxury-black text-white px-8 py-4 font-bold tracking-widest hover:bg-white hover:text-black transition duration-300">
+                    CHAT ON WHATSAPP
+                </a>
+                <a href="tel:+916207344063" class="bg-white text-luxury-black px-8 py-4 font-bold tracking-widest hover:bg-luxury-black hover:text-white transition duration-300">
+                    CALL NOW
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9️⃣ CONTACT & FOOTER -->
+    <footer id="contact" class="bg-luxury-black text-white pt-20 pb-10 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Brand Info -->
+                <div class="fade-in-up">
+                    <h3 class="font-serif text-2xl text-luxury-gold mb-6">Prity’ Beauty Parlour</h3>
+                    <p class="text-gray-400 font-light text-sm mb-6">Experience the finest bridal makeup artistry in Katihar. Timeless, elegant, and uniquely yours.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/smily.prity.90/" class="text-gray-400 hover:text-luxury-gold transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/pritys_makeover_salon/" class="text-gray-400 hover:text-luxury-gold transition"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/6207344063" class="text-gray-400 hover:text-luxury-gold transition"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="fade-in-up">
+                    <h4 class="text-white uppercase tracking-widest text-sm font-bold mb-6">Contact</h4>
+                    <p class="text-gray-400 font-light text-sm mb-2"><i class="fas fa-phone mr-2 text-luxury-gold"></i> +91 6207344063</p>
+                    <p class="text-gray-400 font-light text-sm mb-2"><i class="fas fa-map-marker-alt mr-2 text-luxury-gold"></i> Katihar, Bihar, India</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="fade-in-up">
+                    <h4 class="text-white uppercase tracking-widest text-sm font-bold mb-6">Explore</h4>
+                    <ul class="text-gray-400 font-light text-sm space-y-2">
+                        <li><a href="#about" class="hover:text-luxury-gold transition">About Us</a></li>
+                        <li><a href="#services" class="hover:text-luxury-gold transition">Services</a></li>
+                        <li><a href="#portfolio" class="hover:text-luxury-gold transition">Portfolio</a></li>
+                    </ul>
+                </div>
+
+                <!-- Map -->
+                <div class="fade-in-up">
+                    <h4 class="text-white uppercase tracking-widest text-sm font-bold mb-6">Locate Us</h4>
+                    <a href="https://www.google.com/maps/place/Prity'+Makeup+Artist+(Beauty+Parlour)/@25.5441933,87.5800279" target="_blank" class="block bg-gray-800 p-4 rounded hover:bg-gray-700 transition">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm">View on Google Maps</span>
+                            <i class="fas fa-external-link-alt text-luxury-gold"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-white/10 pt-8 text-center text-xs text-gray-500 font-light tracking-widest">
+                <p>&copy; 2024 Prity’ Beauty Parlour. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    
+    <!-- Instagram Embed Script -->
+    <script async src="//www.instagram.com/embed.js"></script>
+
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        // Intersection Observer for Fade-up Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
